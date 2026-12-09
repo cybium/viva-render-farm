@@ -34,7 +34,9 @@ def apply(vals):
     for o in meshes:
         kbs = o.data.shape_keys.key_blocks
         for k in KEYS:
-            if k in kbs: kbs[k].value = max(0.0, min(1.0, vals.get(k, 0.0)))
+            if k in kbs:
+                kbs[k].slider_max = 2.0
+                kbs[k].value = max(0.0, min(2.0, vals.get(k, 0.0)))
 head = rig.pose.bones['head']; neck = rig.pose.bones['neck_01']
 for b in (head, neck): b.rotation_mode = 'XYZ'
 def pose(pitch, yaw, roll):  # degrees; split between neck and head
@@ -54,13 +56,13 @@ cam.location = pos; cam.rotation_euler = (c - pos + Vector((0, 0, -0.03))).to_tr
 
 EXPR = {
  'NEUTRAL': ({'fu_browInnerUp': 0.1}, (0, 0, 0)),
- 'SKEPTICAL': ({'fu_browOuterUpLeft': 1.0, 'fu_browInnerUp': 0.3, 'fu_browDownRight': 0.7, 'fu_eyeSquintRight': 0.45, 'fu_mouthPressLeft': 0.35, 'fu_mouthLeft': 0.25, 'look_up': 0.15}, (6, -4, 5)),
- 'STERN': ({'fu_browDownLeft': 1.0, 'fu_browDownRight': 1.0, 'fu_eyeSquintLeft': 0.45, 'fu_eyeSquintRight': 0.45, 'fu_mouthPressLeft': 0.8, 'fu_mouthPressRight': 0.8, 'fu_mouthFrownLeft': 0.35, 'fu_mouthFrownRight': 0.35, 'fu_jawForward': 0.2}, (7, 0, 0)),
- 'AMUSED SMIRK': ({'fu_mouthSmileLeft': 0.85, 'fu_cheekSquintLeft': 0.5, 'fu_eyeSquintLeft': 0.35, 'fu_eyeSquintRight': 0.2, 'fu_browOuterUpRight': 0.35, 'fu_mouthDimpleLeft': 0.3}, (-2, 5, -4)),
- 'LAUGH': ({'fu_jawOpen': 0.42, 'fu_mouthSmileLeft': 1.0, 'fu_mouthSmileRight': 1.0, 'fu_cheekSquintLeft': 1.0, 'fu_cheekSquintRight': 1.0, 'fu_eyeSquintLeft': 0.8, 'fu_eyeSquintRight': 0.8, 'fu_eyeBlinkLeft': 0.35, 'fu_eyeBlinkRight': 0.35, 'fu_browInnerUp': 0.3, 'fu_mouthStretchLeft': 0.2, 'fu_mouthStretchRight': 0.2}, (-9, 0, 3)),
+ 'SKEPTICAL': ({'fu_browOuterUpLeft': 1.8, 'fu_browDownRight': 1.1, 'fu_eyeSquintRight': 0.6, 'fu_eyeWideLeft': 0.4, 'fu_mouthPressLeft': 0.5, 'fu_mouthLeft': 0.35, 'look_up': 0.1}, (8, -6, 7)),
+ 'STERN': ({'fu_browDownLeft': 1.4, 'fu_browDownRight': 1.4, 'fu_eyeSquintLeft': 0.45, 'fu_eyeSquintRight': 0.45, 'fu_mouthPressLeft': 0.8, 'fu_mouthPressRight': 0.8, 'fu_mouthFrownLeft': 0.35, 'fu_mouthFrownRight': 0.35, 'fu_jawForward': 0.2}, (7, 0, 0)),
+ 'AMUSED SMIRK': ({'fu_mouthSmileLeft': 1.3, 'fu_cheekSquintLeft': 0.5, 'fu_eyeSquintLeft': 0.35, 'fu_eyeSquintRight': 0.2, 'fu_browOuterUpRight': 0.35, 'fu_mouthDimpleLeft': 0.3}, (-2, 5, -4)),
+ 'LAUGH': ({'fu_jawOpen': 0.5, 'fu_mouthSmileLeft': 1.3, 'fu_mouthSmileRight': 1.3, 'fu_cheekSquintLeft': 1.2, 'fu_cheekSquintRight': 1.2, 'fu_eyeSquintLeft': 1.0, 'fu_eyeSquintRight': 1.0, 'fu_browInnerUp': 0.3, 'fu_mouthStretchLeft': 0.2, 'fu_mouthStretchRight': 0.2}, (-9, 0, 3)),
  'SHOCKED': ({'fu_browInnerUp': 1.0, 'fu_browOuterUpLeft': 1.0, 'fu_browOuterUpRight': 1.0, 'fu_eyeWideLeft': 1.0, 'fu_eyeWideRight': 1.0, 'fu_jawOpen': 0.5, 'fu_mouthFunnel': 0.3}, (-6, 0, 0)),
  'CONTEMPT': ({'fu_noseSneerLeft': 0.85, 'fu_mouthUpperUpLeft': 0.7, 'fu_mouthSmileLeft': 0.25, 'fu_browDownLeft': 0.5, 'fu_eyeSquintLeft': 0.45, 'fu_mouthPressRight': 0.3}, (3, -7, -3)),
- 'EXASPERATED': ({'look_up': 1.0, 'fu_browInnerUp': 0.85, 'fu_mouthShrugUpper': 0.55, 'fu_mouthShrugLower': 0.4, 'fu_mouthPucker': 0.25, 'fu_eyeBlinkLeft': 0.12, 'fu_eyeBlinkRight': 0.12}, (-8, 3, 6)),
+ 'EXASPERATED': ({'look_up': 0.55, 'fu_browInnerUp': 0.85, 'fu_mouthShrugUpper': 0.55, 'fu_mouthShrugLower': 0.4, 'fu_mouthPucker': 0.25, 'fu_eyeBlinkLeft': 0.12, 'fu_eyeBlinkRight': 0.12}, (-8, 3, 6)),
 }
 ORDER = list(EXPR)
 HOLD = 58; TRANS = 10  # frames per expression slot, transition frames
