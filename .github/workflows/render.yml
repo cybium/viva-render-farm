@@ -28,7 +28,7 @@ jobs:
           curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors -o b.tar.xz https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
           mkdir blender && tar -xf b.tar.xz -C blender --strip-components=1
       - name: System libs
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 > /dev/null
+        run: for i in 1 2 3 4; do sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 > /dev/null && break; sleep 20; done
       - name: Render chunk
         env:
           VIVA_ENGINE: CYCLES
